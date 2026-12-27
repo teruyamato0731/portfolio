@@ -203,3 +203,50 @@ section#Career article {
 time::before {
   content: attr(datetime);
 }
+
+/* Text-first cards for current projects; legacy image cards retain their layout. */
+section#Works .works-heading {
+  margin: 1.2em 0 0.6em;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+section#Works .project-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+}
+
+section#Works .project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  padding: 1em;
+  border: 1px solid #c2d1db;
+  border-radius: 8px;
+  background: #f8fafc;
+
+  & .project-label {
+    font-size: 0.8em;
+    color: #45627a;
+  }
+
+  & h3 {
+    font-size: 1.12em;
+  }
+
+  & p {
+    margin: 0;
+  }
+
+  & .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em 0.75em;
+    margin-top: auto;
+    padding-top: 0.35em;
+  }
+
+  & a {
+    border-bottom: 1px solid #9ab5cb;
+  }
+}
