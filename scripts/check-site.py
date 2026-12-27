@@ -53,10 +53,12 @@ def browser():
             page = browser.new_page(viewport={"width": width, "height": 900})
             page.route("https://**", lambda route: route.abort())
             page.goto((ROOT / "index.html").as_uri())
-            assert page.locator(".project-card").count() == 8
+            assert page.locator(".project-card").count() == 7
             assert page.locator("#About").get_by_text("ベスト4", exact=False).count() > 0
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), width
             assert page.locator("a[href='https://github.com/teruyamato0731/anbai']").is_visible()
+            for unfinished in ("pidstack-py", "pidstack-playground", "bite-qstep-can-demo"):
+                assert page.locator(f"a[href*='{unfinished}']").count() == 0
             if width <= 768:
                 page.locator(".hamburger-button label").click()
                 assert page.get_by_role("navigation").locator("a[href='#Works']").is_visible()
