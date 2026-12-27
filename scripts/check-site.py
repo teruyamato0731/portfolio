@@ -53,17 +53,24 @@ def browser():
             page = browser.new_page(viewport={"width": width, "height": 900})
             page.route("https://**", lambda route: route.abort())
             page.goto((ROOT / "index.html").as_uri())
-            assert page.locator(".project-card").count() == 7
+            assert page.locator(".project-card").count() == 6
             assert page.locator("#About").get_by_text("ベスト4", exact=False).count() > 0
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), width
             assert page.locator("a[href='https://github.com/teruyamato0731/anbai']").is_visible()
-            for unfinished in ("pidstack-py", "pidstack-playground", "bite-qstep-can-demo"):
-                assert page.locator(f"a[href*='{unfinished}']").count() == 0
+            for public_url in (
+                "https://pypi.org/project/pidstack/",
+                "https://teruyamato0731.github.io/pidstack-playground/",
+                "https://zenn.dev/teruyamato0731/articles/e3ed00f6f69abb",
+            ):
+                assert page.locator(f"a[href='{public_url}']").is_visible()
+            assert page.locator(".project-card").get_by_text("cpprefjp", exact=True).count() == 0
+            assert page.locator("a[href*='cpprefjp']").count() == 0
             if width <= 768:
                 page.locator(".hamburger-button label").click()
                 assert page.get_by_role("navigation").locator("a[href='#Works']").is_visible()
             page.goto((ROOT / "about.html").as_uri())
             assert page.locator("#Skills").get_by_text("ROS 2", exact=False).count() > 0
+            assert page.locator("#About a[href='https://cpprefjp.github.io/']").is_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), width
             page.close()
             print(f"Browser viewport {width}px: OK")
