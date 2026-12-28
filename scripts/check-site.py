@@ -1,5 +1,6 @@
 """Check the public portfolio's principal pages and responsive layout."""
 
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -44,6 +45,28 @@ def local_links():
     print("Local links and resources: OK")
 
 
+def check_dates(page):
+    dates = page.locator("time")
+    assert dates.count() > 0
+    for date in dates.all():
+        value = date.inner_text()
+        assert re.fullmatch(r"\d{4}-\d{2}(?:-\d{2})?", value)
+        assert date.get_attribute("datetime") is None
+        assert date.evaluate("(element) => getComputedStyle(element).userSelect") != "none"
+        selected = date.evaluate("""(element) => {
+            const selection = window.getSelection();
+            const range = document.createRange();
+            range.selectNodeContents(element);
+            selection.removeAllRanges();
+            selection.addRange(range);
+            const text = selection.toString();
+            selection.removeAllRanges();
+            return text;
+        }""")
+        assert selected == value
+    assert re.fullmatch(r"（\d+歳）", page.locator("#age").inner_text())
+
+
 def browser():
     from playwright.sync_api import sync_playwright
 
@@ -53,6 +76,7 @@ def browser():
             page = browser.new_page(viewport={"width": width, "height": 900})
             page.route("https://**", lambda route: route.abort())
             page.goto((ROOT / "index.html").as_uri())
+            check_dates(page)
             assert page.locator(".project-card").count() == 6
             assert page.locator("#About").get_by_text("ベスト4", exact=False).count() > 0
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), width
@@ -70,6 +94,7 @@ def browser():
                 page.locator(".hamburger-button label").click()
                 assert page.get_by_role("navigation").locator("a[href='#Works']").is_visible()
             page.goto((ROOT / "about.html").as_uri())
+            check_dates(page)
             assert page.locator("#Skills").get_by_text("ROS 2", exact=False).count() > 0
             assert page.locator("a[href*='cpprefjp']").count() == 0
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), width
