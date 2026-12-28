@@ -70,7 +70,7 @@ def browser():
                 assert page.get_by_role("navigation").locator("a[href='#Works']").is_visible()
             page.goto((ROOT / "about.html").as_uri())
             assert page.locator("#Skills").get_by_text("ROS 2", exact=False).count() > 0
-            assert page.locator("#About a[href='https://cpprefjp.github.io/']").is_visible()
+            assert page.locator("a[href*='cpprefjp']").count() == 0
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), width
             page.close()
             print(f"Browser viewport {width}px: OK")
