@@ -58,7 +58,7 @@ const setDialog = () => {
 window.addEventListener("load", (event) => {
   let elm = $("#birthday");
   if (elm) {
-    let birthday = new Date(elm.dateTime);
+    let birthday = new Date(elm.textContent);
     $("#age").innerText = `（${calc_age(birthday)}歳）`;
   }
 });

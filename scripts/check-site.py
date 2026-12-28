@@ -1,5 +1,6 @@
 """Check the public portfolio's principal pages and responsive layout."""
 
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -45,11 +46,12 @@ def local_links():
 
 
 def check_dates(page):
-    dates = page.locator("time[datetime]")
+    dates = page.locator("time")
     assert dates.count() > 0
     for date in dates.all():
-        value = date.get_attribute("datetime")
-        assert date.inner_text() == value
+        value = date.inner_text()
+        assert re.fullmatch(r"\d{4}-\d{2}(?:-\d{2})?", value)
+        assert date.get_attribute("datetime") is None
         assert date.evaluate("(element) => getComputedStyle(element).userSelect") != "none"
         selected = date.evaluate("""(element) => {
             const selection = window.getSelection();
@@ -62,6 +64,7 @@ def check_dates(page):
             return text;
         }""")
         assert selected == value
+    assert re.fullmatch(r"（\d+歳）", page.locator("#age").inner_text())
 
 
 def browser():
