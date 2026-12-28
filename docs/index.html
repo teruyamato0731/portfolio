@@ -14,7 +14,7 @@
   <script src="js/script.js" async></script>
   <title>Yoshikawa Teru | Home</title>
   <meta name="description"
-    content="吉川輝のポートフォリオサイト。経歴と作品をまとめています。2020年に大阪公立大学工業高等専門学校へ入学。現在は4年メカトロニクスコースに在籍しています。また高専入学後に所属した「ろぼっと倶楽部」では、高専ロボコン全国優勝のため、プログラムを書いてチームに貢献してきました。">
+    content="吉川輝のポートフォリオ。豊橋技術科学大学でロボティクス・制御工学を学び、組み込み・ROS 2・OSS開発に取り組んでいます。高専ロボコン2023全国優勝、NHK学生ロボコン2026優勝、ABUロボコン2026ベスト4。">
   <link rel="icon" href="favicon.ico">
 </head>
 
@@ -50,13 +50,14 @@
           </span>
           <header>Interest</header>
           <span>
-            <span>プログラミング</span>
+            <span>ロボティクス・制御・ソフトウェア</span>
           </span>
         </div>
         <div>
           <p>
             2025年に大阪公立大学工業高等専門学校を卒業し、豊橋技術科学大学に3年次編入。現在、工学部 情報・知能工学課程に在籍しています。
-            高専ロボコン全国優勝の経験を活かし、学生ロボコンで世界一を目指して日々活動しています。
+            ロボットの制御・組み込みソフトウェア・ロボットソフトウェアの開発に取り組んでいます。
+            高専ロボコン2023で全国優勝し、2026年はとよはし☆ロボコンズの制御班長としてNHK学生ロボコンで優勝、日本代表としてABUロボコン香港大会に出場しベスト4に入賞しました。
           </p>
           <p>
             <a href="./about">Read more</a>
@@ -68,6 +69,64 @@
     </section>
     <section id="Works">
       <h2>Works</h2>
+      <h3 class="works-heading">Robotics</h3>
+      <div class="project-grid">
+        <article class="project-card">
+          <span class="project-label">Robocon · 2026</span>
+          <h3>NHK学生ロボコン・ABUロボコン</h3>
+          <p>とよはし☆ロボコンズの制御班長。国内大会優勝、日本代表として香港大会ベスト4・特別賞・チームスピリット賞を受賞。</p>
+          <div class="project-links">
+            <a href="https://tutrobo.rm.me.tut.ac.jp/infomation/publicrelations/7054/">国内大会</a>
+            <a href="https://tutrobo.rm.me.tut.ac.jp/infomation/publicrelations/7316/">ABU大会</a>
+          </div>
+        </article>
+      </div>
+      <h3 class="works-heading">Open source</h3>
+      <div class="project-grid">
+        <article class="project-card">
+          <span class="project-label">C++ · Rust · Python · WebAssembly</span>
+          <h3>pidstack</h3>
+          <p>組み込みにも使えるPID制御ライブラリ。出力制限、アンチワインドアップ、モーションプロファイル、フィードフォワードを組み合わせられます。</p>
+          <div class="project-links">
+            <a href="https://github.com/teruyamato0731/pidstack-cpp">C++</a>
+            <a href="https://github.com/teruyamato0731/pidstack-rs">Rust</a>
+            <a href="https://docs.rs/pidstack/">docs.rs</a>
+            <a href="https://pypi.org/project/pidstack/">Python (PyPI)</a>
+            <a href="https://teruyamato0731.github.io/pidstack-playground/">Playground</a>
+          </div>
+        </article>
+        <article class="project-card">
+          <span class="project-label">Rust · ROS 2 · CLI/TUI</span>
+          <h3>anbai（塩梅）</h3>
+          <p>ROS 2のYAMLパラメータファイルと実行中のノードを比較し、明示的に適用・保存するためのツール。ターミナルUIでもパラメータ調整を支援します。</p>
+          <div class="project-links"><a href="https://github.com/teruyamato0731/anbai">GitHub</a></div>
+        </article>
+        <article class="project-card">
+          <span class="project-label">C++ · Embedded</span>
+          <h3>bite-cpp</h3>
+          <p>動的メモリ確保や例外を必要としない、組み込み向けの軽量なバイナリシリアライズライブラリ。</p>
+          <div class="project-links">
+            <a href="https://github.com/teruyamato0731/bite-cpp">GitHub</a>
+            <a href="https://zenn.dev/teruyamato0731/articles/84dfd4b3f4d2e4">ライブラリ紹介</a>
+            <a href="https://zenn.dev/teruyamato0731/articles/e3ed00f6f69abb">CAN通信の実用例</a>
+          </div>
+        </article>
+        <article class="project-card">
+          <span class="project-label">C++ · Numerical computing</span>
+          <h3>qstep-cpp</h3>
+          <p>固定小数点やセンサーデータの量子化に使える、安全で予測可能な数値変換ライブラリ。</p>
+          <div class="project-links">
+            <a href="https://github.com/teruyamato0731/qstep-cpp">GitHub</a>
+          </div>
+        </article>
+        <article class="project-card">
+          <span class="project-label">Writing · Control</span>
+          <h3>PID制御完全攻略ガイド</h3>
+          <p>高専ロボコンでの経験をもとに、PID制御の基礎から実装、フィルタ、アンチワインドアップなどの応用まで解説したZennの技術書。</p>
+          <div class="project-links"><a href="https://zenn.dev/teruyamato0731/books/00b13741a0baf2">Zennで読む</a></div>
+        </article>
+      </div>
+      <h3 class="works-heading">Earlier works</h3>
       <div>
         <article>
           <a href="./robocon2023">
@@ -187,7 +246,7 @@
             <time datetime="2025-01-23"></time>
           </header>
           <div>
-            <h3>Zennで「PID制御完全攻略ガイド：実践で学ぶ基礎・応用」を公開。</h3>
+            <h3><a href="https://zenn.dev/teruyamato0731/books/00b13741a0baf2">Zennで「PID制御完全攻略ガイド：実践で学ぶ基礎・応用」を公開。</a></h3>
           </div>
         </article>
         <article>
@@ -222,11 +281,29 @@
             <h3>システムエンジニアの個人事業主として開業。</h3>
           </div>
         </article>
+        <article>
+          <header><time datetime="2026-06-14"></time></header>
+          <div><h3><a href="https://www.tut.ac.jp/news/260616-23989.html">NHK学生ロボコン2026 優勝</a></h3></div>
+        </article>
+        <article>
+          <header><time datetime="2026-08-23"></time></header>
+          <div><h3><a href="https://tutrobo.rm.me.tut.ac.jp/infomation/publicrelations/7316/">ABUロボコン2026 香港大会 日本代表・ベスト4</a></h3></div>
+        </article>
+        <article>
+          <header><time datetime="2026-12"></time></header>
+          <div><h3>pidstack、bite-cpp、qstep-cpp、anbaiなどのOSS開発・公開</h3></div>
+        </article>
+        <article>
+          <header><time datetime="2026-12-24"></time></header>
+          <div><h3>卒業研究「動的障害物の予測不確実性を考慮したMPPIによる移動ロボットの局所移動計画の研究」を発表。</h3></div>
+        </article>
       </div>
     </section>
     <section id="Awards">
       <h2>Awards</h2>
       <ul>
+        <li><a href="https://official-robocon.com/history/abu/history/twentyfour/">ABUロボコン2026 ベスト4・特別賞・チームスピリット賞（チーム）</a></li>
+        <li><a href="https://www.tut.ac.jp/news/260616-23989.html">NHK学生ロボコン2026 優勝（チーム）</a></li>
         <li><a target="_blank" href="https://www.ct.omu.ac.jp/info/news/entry-40890.html">高専ロボコン2023 全国大会優勝</a></li>
         <li><a target="_blank" href="https://www.ct.omu.ac.jp/info/news/entry-37942.html">高専ロボコン2023 近畿地区アイデア賞,全国推薦</a>
         </li>
