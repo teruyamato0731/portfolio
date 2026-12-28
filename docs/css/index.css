@@ -200,10 +200,6 @@ section#Career article {
   }
 }
 
-time::before {
-  content: attr(datetime);
-}
-
 /* Text-first cards for current projects; legacy image cards retain their layout. */
 section#Works .works-heading {
   margin: 1.2em 0 0.6em;

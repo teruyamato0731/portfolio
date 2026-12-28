@@ -44,6 +44,26 @@ def local_links():
     print("Local links and resources: OK")
 
 
+def check_dates(page):
+    dates = page.locator("time[datetime]")
+    assert dates.count() > 0
+    for date in dates.all():
+        value = date.get_attribute("datetime")
+        assert date.inner_text() == value
+        assert date.evaluate("(element) => getComputedStyle(element).userSelect") != "none"
+        selected = date.evaluate("""(element) => {
+            const selection = window.getSelection();
+            const range = document.createRange();
+            range.selectNodeContents(element);
+            selection.removeAllRanges();
+            selection.addRange(range);
+            const text = selection.toString();
+            selection.removeAllRanges();
+            return text;
+        }""")
+        assert selected == value
+
+
 def browser():
     from playwright.sync_api import sync_playwright
 
@@ -53,6 +73,7 @@ def browser():
             page = browser.new_page(viewport={"width": width, "height": 900})
             page.route("https://**", lambda route: route.abort())
             page.goto((ROOT / "index.html").as_uri())
+            check_dates(page)
             assert page.locator(".project-card").count() == 6
             assert page.locator("#About").get_by_text("ベスト4", exact=False).count() > 0
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), width
@@ -70,6 +91,7 @@ def browser():
                 page.locator(".hamburger-button label").click()
                 assert page.get_by_role("navigation").locator("a[href='#Works']").is_visible()
             page.goto((ROOT / "about.html").as_uri())
+            check_dates(page)
             assert page.locator("#Skills").get_by_text("ROS 2", exact=False).count() > 0
             assert page.locator("a[href*='cpprefjp']").count() == 0
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), width
