@@ -60,6 +60,7 @@ def browser():
             for public_url in (
                 "https://pypi.org/project/pidstack/",
                 "https://teruyamato0731.github.io/pidstack-playground/",
+                "https://zenn.dev/teruyamato0731/articles/84dfd4b3f4d2e4",
                 "https://zenn.dev/teruyamato0731/articles/e3ed00f6f69abb",
             ):
                 assert page.locator(f"a[href='{public_url}']").is_visible()
